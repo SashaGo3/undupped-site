@@ -23,7 +23,7 @@ HEAD = """<!doctype html>
   <div class="wrap">
     <a class="logo" href="index.html">Undupped</a>
     <nav aria-label="Main">
-      <a class="opt" href="index.html#play"><span class="en">Try it</span><span class="uk">Спробуйте</span></a>
+      <a class="opt" href="index.html#play"><span class="en">Try it</span><span class="uk">Спробуй</span></a>
       <a href="privacy.html"><span class="en">Privacy</span><span class="uk">Приватність</span></a>
       <a href="support.html"><span class="en">Help</span><span class="uk">Допомога</span></a>
       <span class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="uk" aria-pressed="false">УК</button></span>

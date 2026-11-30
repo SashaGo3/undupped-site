@@ -144,6 +144,9 @@
     };
     const heartSVG = (size, fill = "#FF6FA5") => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z" fill="${fill}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/></svg>`;
 
+    // The store artwork (store/tools/banner.html) draws the same cats from here.
+    window.pbKittens = { catSVG, fresh, CATS };
+
     // State
     let cats = fresh();
     let pos = 0;
