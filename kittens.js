@@ -14,8 +14,12 @@
     // Our cats. Each one looks like itself in every pose.
     const CATS = {
       pusik: { name: "Pusik", uk: "Пусік", fur: "#FFFFFF", eyes: "iris", iris: "#7FC4F5" },
-      kastus: { name: "Kastus", uk: "Кастусь", fur: "#F7A24E", fluffy: true, muzzle: "#FFFFFF", blaze: true, chest: true, paws: "#FFFFFF", eyes: "iris", iris: "#C8D45A" },
-      tadeusz: { name: "Tadeusz", uk: "Тадеуш", fur: "#FFFFFF", mark: "patches", patch: "#F2A04E", earFill: "#F2A04E", tail: "#F2A04E", fat: true, fluffy: true, blaze: true, muzzle: "#FFFFFF", eyes: "iris", iris: "#9FB8C8" },
+      // Kastus: white and fluffy, a ginger cap down around the eyes with a narrow white blaze, a ginger spot by
+      // his pink nose, ginger patches on his back and a ginger tail.
+      kastus: { name: "Kastus", uk: "Кастусь", fur: "#FFFFFF", mark: "cap", cap: "deep", body: "spots", patch: "#E8954A", earFill: "#E8954A", tail: "#E8954A", noseSpot: true, fluffy: true, eyes: "iris", iris: "#C8B45A" },
+      // Tadeusz: big, very fluffy and white, a ginger cap only over the ears and the top of the head (a wide white
+      // face), a big ginger saddle on his back, dark eyes.
+      tadeusz: { name: "Tadeusz", uk: "Тадеуш", fur: "#FFFFFF", mark: "cap", cap: "high", body: "saddle", patch: "#EFA552", earFill: "#EFA552", tail: "#EFA552", fat: true, fluffy: true, eyes: "iris", iris: "#5E4A3A" },
       siri: { name: "Siri", uk: "Сірі", fur: "#A99A8C", mark: "stripes", stripe: "#7F7064", eyes: "iris", iris: "#C9D46A", acc: "flower" },
       una: { name: "Una", uk: "Уна", fur: "#9C9AA4", mark: "calico", fold: true, ear: "#85838D", paws: "#FFFFFF", muzzle: "#FFFFFF", eyes: "big", iris: "#E8892E" },
     };
@@ -65,6 +69,9 @@
       const marks = {
         stripes: `<path d="M150 122v24M126 127l7 19M174 127l-7 19" stroke="${c.stripe}" stroke-width="8" stroke-linecap="round"/>`,
         patches: `<g clip-path="url(#h${k})"><ellipse cx="150" cy="118" rx="112" ry="56" fill="${c.patch}"/><ellipse cx="98" cy="176" rx="42" ry="40" fill="${c.patch}"/></g>`,
+        cap: c.cap === "deep"
+          ? `<g clip-path="url(#h${k})"><ellipse cx="150" cy="146" rx="118" ry="58" fill="${c.patch}"/><ellipse cx="98" cy="186" rx="34" ry="20" fill="${c.patch}"/><ellipse cx="202" cy="186" rx="34" ry="20" fill="${c.patch}"/><path d="M150 128C142 154 134 180 126 212h48c-8-32-16-58-24-84z" fill="${c.fur}"/></g>`
+          : `<g clip-path="url(#h${k})"><ellipse cx="150" cy="118" rx="120" ry="50" fill="${c.patch}"/><ellipse cx="84" cy="160" rx="30" ry="30" fill="${c.patch}"/><ellipse cx="216" cy="160" rx="30" ry="30" fill="${c.patch}"/><path d="M150 128C132 150 112 164 100 178h100c-12-14-32-28-50-50z" fill="${c.fur}"/></g>`,
         calico: `<g clip-path="url(#h${k})"><ellipse cx="150" cy="128" rx="100" ry="58" fill="${c.ear}"/><ellipse cx="114" cy="182" rx="40" ry="36" fill="#F2A65E"/><ellipse cx="196" cy="168" rx="26" ry="22" fill="${c.ear}"/></g>`,
       }[c.mark] || "";
       const muzzle = c.muzzle ? `<g clip-path="url(#h${k})"><ellipse cx="150" cy="238" rx="48" ry="34" fill="${c.muzzle}"/>${c.mark === "calico" || c.blaze ? `<path d="M150 150q-10 40 0 70q10-30 0-70z" fill="#fff"/>` : ""}${c.chest ? `<ellipse cx="150" cy="256" rx="70" ry="30" fill="${c.muzzle}"/>` : ""}</g>` : "";
@@ -77,6 +84,7 @@
         ${c.fluffy ? `<path d="${fluff(150, 195, hrx, hry, 22, 0.08)}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` : `<ellipse cx="150" cy="195" rx="${hrx}" ry="${hry}" fill="none" stroke="${INK}" stroke-width="5"/>`}
         ${fold}${eyes}
         <ellipse cx="${150 - hrx + 50}" cy="226" rx="15" ry="9" fill="#FF6FA5" opacity=".5"/><ellipse cx="${150 + hrx - 50}" cy="226" rx="15" ry="9" fill="#FF6FA5" opacity=".5"/>
+        ${c.noseSpot ? `<ellipse cx="133" cy="217" rx="9" ry="6.5" fill="${c.patch}" transform="rotate(-20 133 217)"/>` : ""}
         <path d="M142 214h16l-8 9z" fill="#FF8FB8" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
         <path d="M150 223v5M136 228q7 9 14 0q7 9 14 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
         <path d="M${150 - hrx + 2} 214l-40-7M${150 - hrx + 2} 225l-42 4M${150 + hrx - 2} 214l40-7M${150 + hrx - 2} 225l42 4" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
@@ -90,6 +98,8 @@
       const chest = c.chest ? `<g clip-path="url(#b${k})"><ellipse cx="${cx - rx * 0.12}" cy="${cy + ry * 0.35}" rx="${rx * 0.55}" ry="${ry * 0.75}" fill="#fff"/></g>` : "";
       if (c.mark === "stripes") return clip + chest + `<g clip-path="url(#b${k})" stroke="${c.stripe}" stroke-width="9" stroke-linecap="round" fill="none"><path d="M${cx - rx * 0.7} ${cy - ry * 0.5}q16 10 14 34M${cx + rx * 0.7} ${cy - ry * 0.5}q-16 10-14 34M${cx + rx * 0.45} ${cy - ry * 0.85}q-10 14-6 32"/></g>`;
       if (c.mark === "patches") return clip + `<g clip-path="url(#b${k})"><ellipse cx="${cx + rx * 0.35}" cy="${cy - ry * 0.6}" rx="${rx * 0.75}" ry="${ry * 0.55}" fill="${c.patch}"/><ellipse cx="${cx + rx * 0.85}" cy="${cy + ry * 0.1}" rx="${rx * 0.35}" ry="${ry * 0.5}" fill="${c.patch}"/></g>`;
+      if (c.mark === "cap" && c.body === "saddle") return clip + `<g clip-path="url(#b${k})"><ellipse cx="${cx + rx * 0.3}" cy="${cy - ry * 0.55}" rx="${rx * 0.9}" ry="${ry * 0.62}" fill="${c.patch}"/></g>`;
+      if (c.mark === "cap") return clip + `<g clip-path="url(#b${k})"><ellipse cx="${cx + rx * 0.55}" cy="${cy - ry * 0.55}" rx="${rx * 0.42}" ry="${ry * 0.42}" fill="${c.patch}"/><ellipse cx="${cx - rx * 0.05}" cy="${cy - ry * 0.8}" rx="${rx * 0.3}" ry="${ry * 0.3}" fill="${c.patch}"/><ellipse cx="${cx + rx * 0.9}" cy="${cy + ry * 0.25}" rx="${rx * 0.22}" ry="${ry * 0.3}" fill="${c.patch}"/></g>`;
       if (c.mark === "calico") return clip + `<g clip-path="url(#b${k})"><ellipse cx="${cx + rx * 0.5}" cy="${cy - ry * 0.3}" rx="${rx * 0.45}" ry="${ry * 0.45}" fill="#F2A65E"/><ellipse cx="${cx - rx * 0.1}" cy="${cy + ry * 0.35}" rx="${rx * 0.5}" ry="${ry * 0.6}" fill="#fff"/></g>`;
       return c.chest ? clip + chest : "";
     };
