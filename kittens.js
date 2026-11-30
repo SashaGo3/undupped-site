@@ -1,12 +1,12 @@
-// The kitten deck: swipe right to keep, left for "bye", up for later, double-tap for a favorite.
-// Same rules as the app: a swipe only marks, favorites can never be sent away, undo is unlimited.
+// The kitten deck: swipe right to keep, left for "bye", up for later, double-tap to add or remove a favorite.
+// Same rules as the app: a swipe only marks, favorites wear a red frame and a heart, undo is unlimited.
 {
   const deck = document.getElementById("deck");
   if (deck) {
     const root = document.documentElement;
     const T = {
-      en: { fav: "♥ Added to Favorites", kept: "kept", bye: "bye", later: "later", favs: "♥", done: "DONE!", nap: "No kittens were deleted. They are all napping.", again: "Deal again", aria: (n) => `Kitten ${n}. Swipe right to keep, left to say bye, up for later, double-tap for Favorites.` },
-      uk: { fav: "♥ Додано в Улюблене", kept: "лишити", bye: "бувай", later: "потім", favs: "♥", done: "ГОТОВО!", nap: "Жодного котика не видалено. Вони всі сплять.", again: "Роздати знову", aria: (n) => `Котик ${n}. Вправо — лишити, вліво — бувай, вгору — потім, подвійний тап — в Улюблене.` },
+      en: { fav: "♥ Added to Favorites", unfav: "Removed from Favorites", kept: "kept", bye: "bye", later: "later", favs: "♥", done: "DONE!", nap: "No kittens were deleted. They are all napping.", again: "Deal again", aria: (n) => `Kitten ${n}. Swipe right to keep, left to say bye, up for later, double-tap for Favorites.` },
+      uk: { fav: "♥ Додано в Улюблене", unfav: "Прибрано з Улюбленого", kept: "лишити", bye: "бувай", later: "потім", favs: "♥", done: "ГОТОВО!", nap: "Жодного котика не видалено. Вони всі сплять.", again: "Роздати знову", aria: (n) => `Котик ${n}. Вправо — лишити, вліво — бувай, вгору — потім, подвійний тап — в Улюблене.` },
     };
     const t = () => T[root.dataset.lang === "uk" ? "uk" : "en"];
 
@@ -264,7 +264,6 @@
       const last = history.pop();
       if (!last || busy) return;
       counts[last.status]--;
-      if (last.fav) cats[last.i].fav = false;
       pos = last.i;
       $("done").hidden = true;
       render();
@@ -278,28 +277,27 @@
       }));
     }
 
-    // Double-tap: a heart pops, confetti, the kitten joins Favorites and is kept.
+    // Double-tap toggles Favorite, like the app. It is not a decision: the kitten stays on top.
     function favorite() {
       const el = topCard();
       if (!el || busy) return;
-      busy = true;
       const c = cats[pos];
-      const was = c.fav;
-      const h = el.querySelector(".heart");
-      h.classList.remove("go"); void h.offsetWidth; h.classList.add("go");
-      const r = el.getBoundingClientRect();
-      pbConfetti(r.left + r.width / 2, r.top + r.height / 2, 22);
-      if (!was) {
+      if (c.fav) {
+        c.fav = false;
+        el.classList.remove("fav");
+        el.querySelector(".badge")?.remove();
+        pbToast(t().unfav);
+      } else {
         c.fav = true;
+        const h = el.querySelector(".heart");
+        h.classList.remove("go"); void h.offsetWidth; h.classList.add("go");
+        const r = el.getBoundingClientRect();
+        pbConfetti(r.left + r.width / 2, r.top + r.height / 2, 22);
         el.classList.add("fav");
         el.insertAdjacentHTML("beforeend", `<span class="badge">${heartSVG(22, INK)}</span>`);
+        pbToast(t().fav);
       }
-      setTimeout(() => {
-        busy = false;
-        commit("keep", 0, 0, 2.4, -0.4);
-        history[history.length - 1].fav = !was;
-        if (!was) pbToast(t().fav);
-      }, 420);
+      $("c-fav").textContent = `♥ ${cats.filter((k) => k.fav).length}`;
     }
 
     // Pointer drag on the whole deck, like the app (start a swipe anywhere around the card).

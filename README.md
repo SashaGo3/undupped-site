@@ -9,7 +9,7 @@ Live at **https://sashago3.github.io/undupped-site/**
   <img src="img/done.png" width="200" alt="The DONE! sheet before deleting">
 </p>
 
-Undupped deals your photo library as cards, one month at a time: swipe right to keep, left to mark for deleting, up to save for later. Nothing is deleted until you check and confirm, favorites are always safe, and your photos never leave Apple's Photos library.
+Undupped deals your photo library as cards, one month at a time: swipe right to keep, left to mark for deleting, up to save for later. Nothing is deleted until you check and confirm, favorites wear a red frame and a heart (double-tap to add or remove one), and your photos never leave Apple's Photos library.
 
 ## What's here
 
