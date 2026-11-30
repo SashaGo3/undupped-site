@@ -5,8 +5,8 @@
   if (deck) {
     const root = document.documentElement;
     const T = {
-      en: { fav: "♥ Added to Favorites", unfav: "Removed from Favorites", kept: "kept", bye: "bye", later: "later", favs: "♥", done: "DONE!", nap: "No kittens were deleted. They are all napping.", again: "Deal again", aria: (n) => `Kitten ${n}. Swipe right to keep, left to say bye, up for later, double-tap for Favorites.` },
-      uk: { fav: "♥ Додано в Улюблене", unfav: "Прибрано з Улюбленого", kept: "лишити", bye: "бувай", later: "потім", favs: "♥", done: "ГОТОВО!", nap: "Жодного котика не видалено. Вони всі сплять.", again: "Роздати знову", aria: (n) => `Котик ${n}. Вправо — лишити, вліво — бувай, вгору — потім, подвійний тап — в Улюблене.` },
+      en: { kept: "kept", bye: "bye", later: "later", favs: "♥", done: "DONE!", nap: "No kittens were deleted. They are all napping.", again: "Deal again", aria: (n) => `Kitten ${n}. Swipe right to keep, left to say bye, up for later, double-tap for Favorites.` },
+      uk: { kept: "лишити", bye: "бувай", later: "потім", favs: "♥", done: "ГОТОВО!", nap: "Жодного котика не видалено. Вони всі сплять.", again: "Роздати знову", aria: (n) => `Котик ${n}. Вправо — лишити, вліво — бувай, вгору — потім, подвійний тап — в Улюблене.` },
     };
     const t = () => T[root.dataset.lang === "uk" ? "uk" : "en"];
 
@@ -296,7 +296,6 @@
         c.fav = false;
         el.classList.remove("fav");
         el.querySelector(".badge")?.remove();
-        pbToast(t().unfav);
       } else {
         c.fav = true;
         const h = el.querySelector(".heart");
@@ -305,7 +304,6 @@
         pbConfetti(r.left + r.width / 2, r.top + r.height / 2, 22);
         el.classList.add("fav");
         el.insertAdjacentHTML("beforeend", `<span class="badge">${heartSVG(22, INK)}</span>`);
-        pbToast(t().fav);
       }
       $("c-fav").textContent = `♥ ${cats.filter((k) => k.fav).length}`;
     }
