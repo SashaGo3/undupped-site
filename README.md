@@ -1,33 +1,42 @@
 # Undupped website
 
-A static site in the app's Pastel Brutal style: plain HTML, CSS and JavaScript, no build step and no dependencies. It has English and Ukrainian; the EN / УК switch is in the header.
+The website of **Undupped**, a sweet swipe-to-sort photo app for iPhone and iPad.
+Live at **https://sashago3.github.io/undupped-site/**
+
+<p>
+  <img src="img/deck.png" width="200" alt="The swipe deck">
+  <img src="img/fav.png" width="200" alt="A favorite card with a red frame and a heart">
+  <img src="img/done.png" width="200" alt="The DONE! sheet before deleting">
+</p>
+
+Undupped deals your photo library as cards, one month at a time: swipe right to keep, left to mark for deleting, up to save for later. Nothing is deleted until you check and confirm, favorites are always safe, and your photos never leave Apple's Photos library.
+
+## What's here
+
+| Page | |
+|---|---|
+| [`index.html`](index.html) | Landing page, with a deck of our five cats (Pusik, Kastus, Tadeusz, Siri and Una) you can swipe just like the app |
+| [`privacy.html`](privacy.html) | Privacy Policy: the app collects no data |
+| [`terms.html`](terms.html) | Terms of Use |
+| [`support.html`](support.html) | Help and contact |
+
+Everything is in English and Ukrainian (the EN / УК switch in the header). It is plain HTML, CSS and JavaScript in the app's Pastel Brutal style, with no build step, no trackers and no third-party scripts (only the Nunito font from Google Fonts).
+
+## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | Landing page: hero, the swipeable kitten deck, how it works, screenshots, features, privacy promise, FAQ |
-| `privacy.html`, `terms.html`, `support.html` | Built from `src/*.html` by `src/build_pages.py` (shared header and footer) |
-| `style.css` | Tokens and every component; follows `design/DESIGN.md` |
+| `style.css` | Colors, type and every component |
 | `site.js` | Language switch, the dropping logo letters, toasts and confetti |
-| `kittens.js` | The kitten deck: same swipe rules as the app (favorites can't be sent away, unlimited undo) |
-| `img/` | App icon and simulator screenshots (sample illustrations instead of real photos) |
+| `kittens.js` | The cat deck: the same swipe rules as the app (favorites can't be sent away, unlimited undo) |
+| `src/` | Page bodies for the policies; `src/build_pages.py` wraps them in the shared header and footer |
+| `img/` | App icon and screenshots (sample illustrations instead of real photos) |
 
-## Before publishing
+To preview: `python3 -m http.server 8080` in this folder, then open http://127.0.0.1:8080.
 
-1. The contact address is `oleks.apps.support@icloud.com`. To change it, edit `src/build_pages.py` (`EMAIL`) and the footer of `index.html`, then rebuild the policy pages:
-   ```sh
-   python3 -I site/src/build_pages.py
-   ```
-2. When the app is live, replace the "Coming soon" button in `index.html` with the App Store link (Apple's official "Download on the App Store" badge may be used once the app is on the store).
-3. Use the page URLs in App Store Connect: Privacy Policy URL = `/privacy.html`, Support URL = `/support.html`.
+## Contact and support
 
-## Preview locally
+- Questions: **oleks.apps.support@icloud.com**
+- Like Undupped? [Buy the cats a coffee ☕](https://buymeacoffee.com/sashago3)
 
-```sh
-python3 -m http.server -d site 8080
-```
-
-Then open http://127.0.0.1:8080.
-
-## Hosting
-
-Any static host works: GitHub Pages, Netlify or Cloudflare Pages. Upload the folder as it is (`src/` and this README can stay; they are not linked).
+© 2026 Oleksandr K-H. iPhone, iPad and iCloud are trademarks of Apple Inc.
