@@ -14,8 +14,8 @@
     // Our cats. Each one looks like itself in every pose.
     const CATS = {
       pusik: { name: "Pusik", uk: "Пусік", fur: "#FFFFFF", eyes: "iris", iris: "#7FC4F5" },
-      kastus: { name: "Kastus", uk: "Кастусь", fur: "#FFB070", mark: "stripes", stripe: "#E0803A", eyes: "iris", iris: "#9BD86A" },
-      tadeusz: { name: "Tadeusz", uk: "Тадеуш", fur: "#FFA65C", mark: "stripes", stripe: "#E0843A", fat: true, fluffy: true, muzzle: "#FFE9D6", eyes: "happy" },
+      kastus: { name: "Kastus", uk: "Кастусь", fur: "#FFB070", mark: "stripes", stripe: "#E0803A", muzzle: "#FFFFFF", blaze: true, chest: true, paws: "#FFFFFF", eyes: "iris", iris: "#9BD86A" },
+      tadeusz: { name: "Tadeusz", uk: "Тадеуш", fur: "#FFA65C", mark: "stripes", stripe: "#E0843A", fat: true, fluffy: true, muzzle: "#FFFFFF", blaze: true, chest: true, paws: "#FFFFFF", eyes: "happy" },
       siri: { name: "Siri", uk: "Сірі", fur: "#A99A8C", mark: "stripes", stripe: "#7F7064", eyes: "iris", iris: "#C9D46A", acc: "flower" },
       una: { name: "Una", uk: "Уна", fur: "#9C9AA4", mark: "calico", fold: true, ear: "#85838D", paws: "#FFFFFF", muzzle: "#FFFFFF", eyes: "big", iris: "#E8892E" },
     };
@@ -66,7 +66,7 @@
         stripes: `<path d="M150 122v24M126 127l7 19M174 127l-7 19" stroke="${c.stripe}" stroke-width="8" stroke-linecap="round"/>`,
         calico: `<g clip-path="url(#h${k})"><ellipse cx="150" cy="128" rx="100" ry="58" fill="${c.ear}"/><ellipse cx="114" cy="182" rx="40" ry="36" fill="#F2A65E"/><ellipse cx="196" cy="168" rx="26" ry="22" fill="${c.ear}"/></g>`,
       }[c.mark] || "";
-      const muzzle = c.muzzle ? `<g clip-path="url(#h${k})"><ellipse cx="150" cy="238" rx="48" ry="34" fill="${c.muzzle}"/>${c.mark === "calico" ? `<path d="M150 150q-10 40 0 70q10-30 0-70z" fill="#fff"/>` : ""}</g>` : "";
+      const muzzle = c.muzzle ? `<g clip-path="url(#h${k})"><ellipse cx="150" cy="238" rx="48" ry="34" fill="${c.muzzle}"/>${c.mark === "calico" || c.blaze ? `<path d="M150 150q-10 40 0 70q10-30 0-70z" fill="#fff"/>` : ""}${c.chest ? `<ellipse cx="150" cy="256" rx="70" ry="30" fill="${c.muzzle}"/>` : ""}</g>` : "";
       const acc = c.acc === "flower" ? `<g transform="translate(206 122)">${[0, 72, 144, 216, 288].map((a) => `<ellipse rx="8" ry="12" cy="-11" transform="rotate(${a})" fill="#FFD6E7" stroke="${INK}" stroke-width="3"/>`).join("")}<circle r="7" fill="#FFE27A" stroke="${INK}" stroke-width="3"/></g>` : "";
       return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-150 -195)">
         <clipPath id="h${k}"><ellipse cx="150" cy="195" rx="${hrx}" ry="${hry}"/></clipPath>
@@ -86,7 +86,8 @@
     // Fur markings on a body, clipped to it.
     const bodyMarks = (c, k, cx, cy, rx, ry) => {
       const clip = `<clipPath id="b${k}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath>`;
-      if (c.mark === "stripes") return clip + `<g clip-path="url(#b${k})" stroke="${c.stripe}" stroke-width="9" stroke-linecap="round" fill="none"><path d="M${cx - rx * 0.7} ${cy - ry * 0.5}q16 10 14 34M${cx + rx * 0.7} ${cy - ry * 0.5}q-16 10-14 34M${cx + rx * 0.45} ${cy - ry * 0.85}q-10 14-6 32"/></g>`;
+      const chest = c.chest ? `<g clip-path="url(#b${k})"><ellipse cx="${cx - rx * 0.12}" cy="${cy + ry * 0.35}" rx="${rx * 0.55}" ry="${ry * 0.75}" fill="#fff"/></g>` : "";
+      if (c.mark === "stripes") return clip + chest + `<g clip-path="url(#b${k})" stroke="${c.stripe}" stroke-width="9" stroke-linecap="round" fill="none"><path d="M${cx - rx * 0.7} ${cy - ry * 0.5}q16 10 14 34M${cx + rx * 0.7} ${cy - ry * 0.5}q-16 10-14 34M${cx + rx * 0.45} ${cy - ry * 0.85}q-10 14-6 32"/></g>`;
       if (c.mark === "calico") return clip + `<g clip-path="url(#b${k})"><ellipse cx="${cx + rx * 0.5}" cy="${cy - ry * 0.3}" rx="${rx * 0.45}" ry="${ry * 0.45}" fill="#F2A65E"/><ellipse cx="${cx - rx * 0.1}" cy="${cy + ry * 0.35}" rx="${rx * 0.5}" ry="${ry * 0.6}" fill="#fff"/></g>`;
       return "";
     };
