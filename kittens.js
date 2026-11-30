@@ -5,8 +5,8 @@
   if (deck) {
     const root = document.documentElement;
     const T = {
-      en: { fav: "♥ Added to Favorites · always kept", refuse: "♥ Favorites are always kept", kept: "kept", bye: "bye", later: "later", favs: "♥", done: "DONE!", nap: "No kittens were deleted. They are all napping.", again: "Deal again", aria: (n) => `Kitten ${n}. Swipe right to keep, left to say bye, up for later, double-tap for Favorites.` },
-      uk: { fav: "♥ Додано в Улюблене · завжди лишається", refuse: "♥ Улюблене завжди лишається", kept: "лишити", bye: "бувай", later: "потім", favs: "♥", done: "ГОТОВО!", nap: "Жодного котика не видалено. Вони всі сплять.", again: "Роздати знову", aria: (n) => `Котик ${n}. Вправо — лишити, вліво — бувай, вгору — потім, подвійний тап — в Улюблене.` },
+      en: { fav: "♥ Added to Favorites", kept: "kept", bye: "bye", later: "later", favs: "♥", done: "DONE!", nap: "No kittens were deleted. They are all napping.", again: "Deal again", aria: (n) => `Kitten ${n}. Swipe right to keep, left to say bye, up for later, double-tap for Favorites.` },
+      uk: { fav: "♥ Додано в Улюблене", kept: "лишити", bye: "бувай", later: "потім", favs: "♥", done: "ГОТОВО!", nap: "Жодного котика не видалено. Вони всі сплять.", again: "Роздати знову", aria: (n) => `Котик ${n}. Вправо — лишити, вліво — бувай, вгору — потім, подвійний тап — в Улюблене.` },
     };
     const t = () => T[root.dataset.lang === "uk" ? "uk" : "en"];
 
@@ -14,8 +14,8 @@
     // Our cats. Each one looks like itself in every pose.
     const CATS = {
       pusik: { name: "Pusik", uk: "Пусік", fur: "#FFFFFF", eyes: "iris", iris: "#7FC4F5" },
-      kastus: { name: "Kastus", uk: "Кастусь", fur: "#FFB070", mark: "stripes", stripe: "#E0803A", muzzle: "#FFFFFF", blaze: true, chest: true, paws: "#FFFFFF", eyes: "iris", iris: "#9BD86A" },
-      tadeusz: { name: "Tadeusz", uk: "Тадеуш", fur: "#FFA65C", mark: "stripes", stripe: "#E0843A", fat: true, fluffy: true, muzzle: "#FFFFFF", blaze: true, chest: true, paws: "#FFFFFF", eyes: "happy" },
+      kastus: { name: "Kastus", uk: "Кастусь", fur: "#F7A24E", fluffy: true, muzzle: "#FFFFFF", blaze: true, chest: true, paws: "#FFFFFF", eyes: "iris", iris: "#C8D45A" },
+      tadeusz: { name: "Tadeusz", uk: "Тадеуш", fur: "#FFFFFF", mark: "patches", patch: "#F2A04E", earFill: "#F2A04E", tail: "#F2A04E", fat: true, fluffy: true, blaze: true, muzzle: "#FFFFFF", eyes: "iris", iris: "#9FB8C8" },
       siri: { name: "Siri", uk: "Сірі", fur: "#A99A8C", mark: "stripes", stripe: "#7F7064", eyes: "iris", iris: "#C9D46A", acc: "flower" },
       una: { name: "Una", uk: "Уна", fur: "#9C9AA4", mark: "calico", fold: true, ear: "#85838D", paws: "#FFFFFF", muzzle: "#FFFFFF", eyes: "big", iris: "#E8892E" },
     };
@@ -60,10 +60,11 @@
         ? `<path d="M103 196q15 12 30 0M167 196q15 12 30 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
         : c.eyes === "happy" ? `<path d="M103 200q15-18 30 0M167 200q15-18 30 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
         : iris(118) + iris(182);
-      const ears = c.fold ? "" : `<path d="M76 175l14-82 52 50zM224 175l-14-82-52 50z" fill="${c.fur}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M94 160l6-42 26 25zM206 160l-6-42-26 25z" fill="#FFD6E7"/>`;
+      const ears = c.fold ? "" : `<path d="M76 175l14-82 52 50zM224 175l-14-82-52 50z" fill="${c.earFill || c.fur}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M94 160l6-42 26 25zM206 160l-6-42-26 25z" fill="#FFD6E7"/>`;
       const fold = c.fold ? `<path d="M90 140C96 112 126 104 142 122C128 130 110 140 96 152Z" fill="${c.ear}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M210 140C204 112 174 104 158 122C172 130 190 140 204 152Z" fill="${c.ear}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` : "";
       const marks = {
         stripes: `<path d="M150 122v24M126 127l7 19M174 127l-7 19" stroke="${c.stripe}" stroke-width="8" stroke-linecap="round"/>`,
+        patches: `<g clip-path="url(#h${k})"><ellipse cx="150" cy="118" rx="112" ry="56" fill="${c.patch}"/><ellipse cx="98" cy="176" rx="42" ry="40" fill="${c.patch}"/></g>`,
         calico: `<g clip-path="url(#h${k})"><ellipse cx="150" cy="128" rx="100" ry="58" fill="${c.ear}"/><ellipse cx="114" cy="182" rx="40" ry="36" fill="#F2A65E"/><ellipse cx="196" cy="168" rx="26" ry="22" fill="${c.ear}"/></g>`,
       }[c.mark] || "";
       const muzzle = c.muzzle ? `<g clip-path="url(#h${k})"><ellipse cx="150" cy="238" rx="48" ry="34" fill="${c.muzzle}"/>${c.mark === "calico" || c.blaze ? `<path d="M150 150q-10 40 0 70q10-30 0-70z" fill="#fff"/>` : ""}${c.chest ? `<ellipse cx="150" cy="256" rx="70" ry="30" fill="${c.muzzle}"/>` : ""}</g>` : "";
@@ -88,8 +89,9 @@
       const clip = `<clipPath id="b${k}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath>`;
       const chest = c.chest ? `<g clip-path="url(#b${k})"><ellipse cx="${cx - rx * 0.12}" cy="${cy + ry * 0.35}" rx="${rx * 0.55}" ry="${ry * 0.75}" fill="#fff"/></g>` : "";
       if (c.mark === "stripes") return clip + chest + `<g clip-path="url(#b${k})" stroke="${c.stripe}" stroke-width="9" stroke-linecap="round" fill="none"><path d="M${cx - rx * 0.7} ${cy - ry * 0.5}q16 10 14 34M${cx + rx * 0.7} ${cy - ry * 0.5}q-16 10-14 34M${cx + rx * 0.45} ${cy - ry * 0.85}q-10 14-6 32"/></g>`;
+      if (c.mark === "patches") return clip + `<g clip-path="url(#b${k})"><ellipse cx="${cx + rx * 0.35}" cy="${cy - ry * 0.6}" rx="${rx * 0.75}" ry="${ry * 0.55}" fill="${c.patch}"/><ellipse cx="${cx + rx * 0.85}" cy="${cy + ry * 0.1}" rx="${rx * 0.35}" ry="${ry * 0.5}" fill="${c.patch}"/></g>`;
       if (c.mark === "calico") return clip + `<g clip-path="url(#b${k})"><ellipse cx="${cx + rx * 0.5}" cy="${cy - ry * 0.3}" rx="${rx * 0.45}" ry="${ry * 0.45}" fill="#F2A65E"/><ellipse cx="${cx - rx * 0.1}" cy="${cy + ry * 0.35}" rx="${rx * 0.5}" ry="${ry * 0.6}" fill="#fff"/></g>`;
-      return "";
+      return c.chest ? clip + chest : "";
     };
     const outline = (c, cx, cy, rx, ry) => c.fluffy
       ? `<path d="${fluff(cx, cy, rx, ry)}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`
@@ -102,16 +104,16 @@
     const POSES = {
       sit: (c, k) => {
         const rx = c.fat ? 104 : 80, ry = c.fat ? 80 : 72;
-        return limb("M205 345q60-10 50-90", c.fur) + body(c, k, 150, 316, rx, ry)
+        return limb("M205 345q60-10 50-90", c.tail || c.fur) + body(c, k, 150, 316, rx, ry)
           + paw(c, c.fat ? 112 : 120, 384) + paw(c, c.fat ? 188 : 180, 384) + head(c, k, 150, 192, c.fat ? 1.02 : 1);
       },
-      wave: (c, k) => limb("M205 345q60-10 50-90", c.fur) + body(c, k, 150, 316, 80, 72) + paw(c, 120, 384)
+      wave: (c, k) => limb("M205 345q60-10 50-90", c.tail || c.fur) + body(c, k, 150, 316, 80, 72) + paw(c, 120, 384)
         + head(c, k, 146, 194, 1, -6)
         + limb("M188 322Q214 300 224 262", c.fur, 22) + `<circle cx="226" cy="250" r="18" fill="${c.paws || c.fur}" stroke="${INK}" stroke-width="5"/><path d="M219 240v6M226 237v7M233 240v6" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,
-      loaf: (c, k) => limb("M262 300q46-14 30-66", c.fur) + body(c, k, 178, 318, c.fat ? 120 : 108, c.fat ? 70 : 62)
+      loaf: (c, k) => limb("M262 300q46-14 30-66", c.tail || c.fur) + body(c, k, 178, 318, c.fat ? 120 : 108, c.fat ? 70 : 62)
         + paw(c, 112, 376, 27, 16) + paw(c, 176, 380, 27, 16) + head(c, k, 138, 250, 0.96),
       sleep: (c, k) => body(c, k, 160, 330, c.fat ? 118 : 106, c.fat ? 68 : 60)
-        + limb("M264 338Q256 394 150 390Q100 388 84 370", c.fur, 22)
+        + limb("M264 338Q256 394 150 390Q100 388 84 370", c.tail || c.fur, 22)
         + head(c, k, 112, 318, 0.74, -14, true)
         + `<g font-family="ui-rounded,Nunito,system-ui" font-weight="900" fill="${INK}"><text x="212" y="252" font-size="34">z</text><text x="238" y="222" font-size="26">z</text><text x="258" y="198" font-size="18">z</text></g>`,
     };
@@ -227,18 +229,11 @@
       if (next) { next.style.transition = "transform .5s cubic-bezier(.3,1.3,.4,1)"; next.style.transform = backTransform(1); }
     }
 
-    function refuse(el) {
-      if (el) springBack(el);
-      const b = $("bye");
-      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
-      pbToast(t().refuse);
-    }
 
     // Records the decision and sends the card flying from where it was let go.
     function commit(status, dx = 0, dy = 0, vx = 0, vy = 0, grab = 1) {
       const el = topCard();
       if (!el) return;
-      if (status === "bye" && cats[pos].fav) return refuse(el);
       el.classList.add("flying");
       el.style.pointerEvents = "none";
       const w = el.offsetWidth, out = Math.max(innerWidth, 800) * 1.1;
@@ -345,7 +340,6 @@
       if (px > w * 0.35 || (vx > 0.8 && dx > 0)) status = "keep";
       else if (px < -w * 0.35 || (vx < -0.8 && dx < 0)) status = "bye";
       else if ((py < -h * 0.28 || vy < -0.8) && Math.abs(px) < w * 0.35) status = "later";
-      if (status === "bye" && cats[pos].fav) return refuse(d.el);
       if (status) commit(status, dx, dy, vx, vy, d.grab); else springBack(d.el);
     };
     deck.addEventListener("pointerup", end);
