@@ -39,4 +39,4 @@ To preview: `python3 -m http.server 8080` in this folder, then open http://127.0
 - Questions: **oleks.apps.support@icloud.com**
 - Like Undupped? [Buy the cats a coffee ☕](https://buymeacoffee.com/sashago3)
 
-© 2026 Oleksandr K-H. iPhone, iPad and iCloud are trademarks of Apple Inc.
+© 2026 Oleksandr Kytsiuk-Horbunov. iPhone, iPad and iCloud are trademarks of Apple Inc.

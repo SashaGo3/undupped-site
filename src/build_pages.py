@@ -3,7 +3,7 @@ Run: python3 -I site/src/build_pages.py  (from the repo root). Edit the page bod
 import pathlib
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
-EMAIL = "oleks.apps.support@icloud.com"  # replace before publishing
+EMAIL = "oleks.apps.support@icloud.com"
 
 HEAD = """<!doctype html>
 <html lang="en" data-lang="en">
@@ -14,8 +14,7 @@ HEAD = """<!doctype html>
 <title>{title}</title>
 <meta name="theme-color" content="#FFF6EE">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -48,7 +47,7 @@ FOOT = """  </div>
       <a href="https://buymeacoffee.com/sashago3" rel="noopener">☕ <span class="en">Buy me a coffee</span><span class="uk">Кава для котиків</span></a>
       <span>{email}</span>
     </nav>
-    <small>© 2026 Oleksandr K-H. <span class="en">iPhone, iPad and iCloud are trademarks of Apple Inc.</span><span class="uk">iPhone, iPad та iCloud є торговими марками Apple Inc.</span></small>
+    <small>© 2026 Oleksandr Kytsiuk-Horbunov. <span class="en">iPhone, iPad and iCloud are trademarks of Apple Inc.</span><span class="uk">iPhone, iPad та iCloud є торговими марками Apple Inc.</span></small>
   </div>
 </footer>
 <script src="site.js"></script>

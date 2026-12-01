@@ -188,6 +188,7 @@ footer small{color:var(--ink2);font-size:14px}
 .doc .wrap{max-width:820px}
 .doc h1{font-size:clamp(36px,5vw,56px);margin:.2em 0 .3em}
 .doc h2{font-size:26px;margin:1.6em 0 .5em}
+.doc h3{font-size:19px;margin:1.2em 0 .3em}
 .doc p,.doc li{color:#3d3a38}
 .doc ul{padding-left:1.2em}
 .doc li{margin:.35em 0}
