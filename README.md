@@ -2,6 +2,7 @@
 
 The website of **Undupped**, a sweet swipe-to-sort photo app for iPhone and iPad.
 Live at **https://sashago3.github.io/undupped-site/**
+On the App Store: **https://apps.apple.com/app/id6840747293**
 
 <p>
   <img src="img/deck.png" width="200" alt="The swipe deck">
