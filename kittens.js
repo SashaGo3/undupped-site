@@ -6,7 +6,7 @@
     const root = document.documentElement;
     const T = {
       en: { kept: "kept", bye: "bye", later: "later", favs: "♥", done: "DONE!", nap: "No kittens were deleted. They are all napping.", again: "Deal again", aria: (n) => `Kitten ${n}. Swipe right to keep, left to say bye, up for later, double-tap for Favorites.` },
-      uk: { kept: "лишити", bye: "бувай", later: "потім", favs: "♥", done: "ГОТОВО!", nap: "Жодного котика не видалено. Вони всі сплять.", again: "Роздати знову", aria: (n) => `Котик ${n}. Вправо — лишити, вліво — бувай, вгору — потім, подвійний тап — в Улюблене.` },
+      uk: { kept: "лишити", bye: "бувай", later: "потім", favs: "♥", done: "ГОТОВО!", nap: "Жодного котика не видалено. Ми просто спимо.", again: "Ще раз", aria: (n) => `Котик ${n}. Вправо лишити, вліво бувай, вгору на потім. Двічі тапни, щоб додати в Улюблене.` },
     };
     const t = () => T[root.dataset.lang === "uk" ? "uk" : "en"];
 
