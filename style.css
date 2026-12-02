@@ -80,6 +80,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stamp.keep{box-shadow:4px 5px 0 var(--keepS);transform:rotate(-12deg)}.stamp.keep i{background:var(--green)}
 .stamp.bye{box-shadow:4px 5px 0 var(--byeS);transform:rotate(12deg)}.stamp.bye i{background:var(--red)}
 .stamp.later{box-shadow:4px 5px 0 var(--laterS);transform:rotate(-3deg)}.stamp.later i{background:var(--yellow)}
+.stamp.undo{box-shadow:4px 5px 0 #8B6FD6;transform:rotate(3deg)}.stamp.undo i{background:var(--lilac)}
 
 /* Section headers with the pink squiggle */
 .kicker{display:inline-flex;align-items:center;gap:10px;font:900 14px/1 var(--round);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
@@ -109,6 +110,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .card .st.keep{right:22px;top:26px}
 .card .st.bye{left:22px;top:26px}
 .card .st.later{left:50%;bottom:70px;translate:-50% 0}
+.card .st.undo{left:50%;top:26px;translate:-50% 0}
+.card.peek{pointer-events:none}
 .heart{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
 .heart.go{animation:heart .9s ease-out}
 @keyframes heart{0%{opacity:0;transform:scale(.2) rotate(-20deg)}30%{opacity:1;transform:scale(1.15) rotate(6deg)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}

@@ -139,7 +139,7 @@
       </svg>`;
 
     const stamp = (kind) => {
-      const m = { keep: ["✓", "KEEP"], bye: ["✕", "BYE!"], later: ["◷", "LATER"] }[kind];
+      const m = { keep: ["✓", "KEEP"], bye: ["✕", "BYE!"], later: ["◷", "LATER"], undo: ["↺", "UNDO"] }[kind];
       return `<span class="st stamp ${kind}"><i>${m[0]}</i>${m[1]}</span>`;
     };
     const heartSVG = (size, fill = "#FF6FA5") => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z" fill="${fill}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/></svg>`;
@@ -164,7 +164,7 @@
       el.className = "card" + (c.fav ? " fav" : "");
       el.dataset.i = i;
       el.innerHTML = `<div class="pic">${catSVG(c, i)}</div><span class="tag">${root.dataset.lang === "uk" ? c.uk : c.name}</span>
-        ${c.fav ? `<span class="badge">${heartSVG(22, INK)}</span>` : ""}${stamp("keep")}${stamp("bye")}${stamp("later")}
+        ${c.fav ? `<span class="badge">${heartSVG(22, INK)}</span>` : ""}${stamp("keep")}${stamp("bye")}${stamp("later")}${stamp("undo")}
         <div class="heart">${heartSVG(110)}</div>`;
       return el;
     };
@@ -221,8 +221,38 @@
       for (const k in l) if (k !== win) l[k] = 0;
       return l;
     };
+    // Pulled down, like the app: the last kitten slides in from the left and UNDO shows. With nothing to undo the
+    // card only gives a little.
+    let peek = null;
+    const pullOf = (dx, dy, w, h) => history.length && Math.abs(dx) < w * 0.25 ? Math.min(1, Math.max(0, dy / (h * 0.16))) : 0;
+    const showPeek = (pull) => {
+      if (pull > 0 && !peek) {
+        const last = history[history.length - 1];
+        peek = cardEl(cats[last.i], last.i);
+        peek.classList.add("peek");
+        peek.style.zIndex = 20;
+        peek.style.transition = "none";
+        deck.appendChild(peek);
+      }
+      if (peek) {
+        peek.style.transform = `translateX(${-125 + 80 * (1 - (1 - pull) * (1 - pull))}%) rotate(${-10 * (1 - pull)}deg)`;
+        peek.querySelector(".st.undo").style.opacity = pull;
+      }
+    };
+    const dropPeek = (back) => {
+      if (!peek) return;
+      const p = peek;
+      peek = null;
+      if (!back) { p.remove(); return; }
+      p.style.transition = "transform .35s cubic-bezier(.3,1.2,.5,1)";
+      p.style.transform = "translateX(-130%) rotate(-10deg)";
+      setTimeout(() => p.remove(), 380);
+    };
     const paint = (el, dx, dy, grab) => {
       const w = el.offsetWidth, h = el.offsetHeight;
+      const pull = pullOf(dx, dy, w, h);
+      if (dy > 0) dy *= history.length ? 0.6 : 0.25;
+      showPeek(pull);
       const l = level(dx, dy, w, h);
       const p = Math.min(1, Math.hypot(dx, dy) / (w * 0.35));
       el.style.transform = `translate(${dx}px,${dy}px) rotate(${(dx / w) * 12 * grab}deg) scale(${1 - 0.06 * p})`;
@@ -273,7 +303,9 @@
       commit(status, 0, 0, v[0], v[1]);
     }
 
-    function undo() {
+    function undo(fromPull = false) {
+      const peekAt = peek && peek.style.transform;
+      dropPeek(false);
       const last = history.pop();
       if (!last || busy) return;
       counts[last.status]--;
@@ -281,7 +313,8 @@
       $("done").hidden = true;
       render();
       const el = topCard();
-      const from = { keep: "translate(120%,-40px) rotate(20deg)", bye: "translate(-120%,-40px) rotate(-20deg)", later: "translate(0,-130%)" }[last.status];
+      const from = fromPull ? (peekAt || "translateX(-60%)")
+        : { keep: "translate(120%,-40px) rotate(20deg)", bye: "translate(-120%,-40px) rotate(-20deg)", later: "translate(0,-130%)" }[last.status];
       el.style.transition = "none";
       el.style.transform = from;
       requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -349,12 +382,13 @@
       if (px > w * 0.35 || (vx > 0.8 && dx > 0)) status = "keep";
       else if (px < -w * 0.35 || (vx < -0.8 && dx < 0)) status = "bye";
       else if ((py < -h * 0.28 || vy < -0.8) && Math.abs(px) < w * 0.35) status = "later";
-      // Pulled down, like the app: the last kitten comes back.
-      if (!status && history.length && Math.abs(px) < w * 0.35 && (py > h * 0.16 || (vy > 0.8 && dy > 30))) { undo(); return; }
+      // Pulled down far enough (or flicked down): the last kitten comes back; the pulled one sinks back into the deck.
+      if (!status && history.length && Math.abs(px) < w * 0.35 && (dy * 0.6 > h * 0.16 || (vy > 0.8 && dy > 30))) { undo(true); return; }
+      dropPeek(true);
       if (status) commit(status, dx, dy, vx, vy, d.grab); else springBack(d.el);
     };
     deck.addEventListener("pointerup", end);
-    deck.addEventListener("pointercancel", (e) => { if (drag) { const el = drag.el; drag = null; springBack(el); } });
+    deck.addEventListener("pointercancel", (e) => { if (drag) { const el = drag.el; drag = null; dropPeek(true); springBack(el); } });
 
     deck.addEventListener("keydown", (e) => {
       const k = { ArrowRight: "keep", ArrowLeft: "bye", ArrowUp: "later" }[e.key];
