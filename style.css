@@ -5,7 +5,7 @@
    TYPE SF Pro Rounded (ui-rounded) black for display, Nunito as the fallback, same for text
    LAYOUT laptop: title + phone side by side, kittens band full width; phone: title, phone, kittens */
 
-:root{color-scheme:light;--bg:#FFF6EE;--ink:#2B2B2B;--ink2:#6F6A66;--card:#fff;--pink:#FF6FA5;--pink2:#FFD6E7;--blue:#A8D8FF;--blue2:#DFF3FF;--green:#7EDB9C;--green2:#E8FFE0;--yellow:#FFE27A;--yellow2:#FFF2C2;--lilac:#C8B3FF;--lilac2:#EEE6FF;--peach:#FFB38A;--peach2:#FFE6D6;--red:#FF8F86;--red2:#FFE0DC;--keepS:#2FA36B;--byeS:#E5594F;--laterS:#E0A800;--pop:cubic-bezier(.3,1.6,.5,1);--spring:cubic-bezier(.3,1.3,.4,1);--extrude:.75px 1px 0 var(--ink),1.5px 2px 0 var(--ink),2.25px 3px 0 var(--ink),3px 4px 0 var(--ink);--round:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif}
+:root{color-scheme:light;--bg:#FFF6EE;--ink:#2B2B2B;--ink2:#67625E;--card:#fff;--pink:#FF6FA5;--pink2:#FFD6E7;--blue:#A8D8FF;--blue2:#DFF3FF;--green:#7EDB9C;--green2:#E8FFE0;--yellow:#FFE27A;--yellow2:#FFF2C2;--lilac:#C8B3FF;--lilac2:#EEE6FF;--peach:#FFB38A;--peach2:#FFE6D6;--red:#FF8F86;--red2:#FFE0DC;--keepS:#2FA36B;--byeS:#E5594F;--laterS:#E0A800;--pop:cubic-bezier(.3,1.6,.5,1);--spring:cubic-bezier(.3,1.3,.4,1);--extrude:.75px 1px 0 var(--ink),1.5px 2px 0 var(--ink),2.25px 3px 0 var(--ink),3px 4px 0 var(--ink);--round:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:76px}
@@ -106,8 +106,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .card .tag{position:absolute;left:18px;bottom:18px;font:900 14px/1 var(--round);padding:7px 12px;background:#fff;border:2px solid var(--ink);border-radius:99px;box-shadow:2px 2px 0 var(--ink)}
 .card .badge{position:absolute;right:-14px;bottom:-14px;width:48px;height:48px;border-radius:50%;background:var(--red);border:2.5px solid var(--ink);box-shadow:3px 4px 0 var(--ink);display:grid;place-items:center;rotate:-8deg}
 .card .st{position:absolute;opacity:0;pointer-events:none}
-.card .st.keep{left:22px;top:26px}
-.card .st.bye{right:22px;top:26px}
+.card .st.keep{right:22px;top:26px}
+.card .st.bye{left:22px;top:26px}
 .card .st.later{left:50%;bottom:70px;translate:-50% 0}
 .heart{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
 .heart.go{animation:heart .9s ease-out}

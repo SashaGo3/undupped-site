@@ -1,12 +1,12 @@
-// The kitten deck: swipe right to keep, left for "bye", up for later, double-tap to add or remove a favorite.
+// The kitten deck: swipe right to keep, left for "bye", up for later, pull down to undo, double-tap to add or remove a favorite.
 // Same rules as the app: a swipe only marks, favorites wear a red frame and a heart, undo is unlimited.
 {
   const deck = document.getElementById("deck");
   if (deck) {
     const root = document.documentElement;
     const T = {
-      en: { kept: "kept", bye: "bye", later: "later", favs: "♥", done: "DONE!", nap: "No kittens were deleted. They are all napping.", again: "Deal again", aria: (n) => `Kitten ${n}. Swipe right to keep, left to say bye, up for later, double-tap for Favorites.` },
-      uk: { kept: "лишити", bye: "бувай", later: "потім", favs: "♥", done: "ГОТОВО!", nap: "Жодного котика не видалено. Ми просто спимо.", again: "Ще раз", aria: (n) => `Котик ${n}. Вправо лишити, вліво бувай, вгору на потім. Двічі тапни, щоб додати в Улюблене.` },
+      en: { kept: "kept", bye: "bye", later: "later", favs: "♥", done: "DONE!", nap: "No kittens were deleted. They are all napping.", again: "Deal again", aria: (n) => `Kitten ${n}. Swipe right to keep, left to say bye, up for later, pull down to undo, double-tap for Favorites.` },
+      uk: { kept: "лишити", bye: "бувай", later: "потім", favs: "♥", done: "ГОТОВО!", nap: "Жодного котика не видалено. Ми просто спимо.", again: "Ще раз", aria: (n) => `Котик ${n}. Вправо лишити, вліво бувай, вгору на потім, униз скасувати. Двічі тапни, щоб додати в Улюблене.` },
     };
     const t = () => T[root.dataset.lang === "uk" ? "uk" : "en"];
 
@@ -349,6 +349,8 @@
       if (px > w * 0.35 || (vx > 0.8 && dx > 0)) status = "keep";
       else if (px < -w * 0.35 || (vx < -0.8 && dx < 0)) status = "bye";
       else if ((py < -h * 0.28 || vy < -0.8) && Math.abs(px) < w * 0.35) status = "later";
+      // Pulled down, like the app: the last kitten comes back.
+      if (!status && history.length && Math.abs(px) < w * 0.35 && (py > h * 0.16 || (vy > 0.8 && dy > 30))) { undo(); return; }
       if (status) commit(status, dx, dy, vx, vy, d.grab); else springBack(d.el);
     };
     deck.addEventListener("pointerup", end);
@@ -357,7 +359,7 @@
     deck.addEventListener("keydown", (e) => {
       const k = { ArrowRight: "keep", ArrowLeft: "bye", ArrowUp: "later" }[e.key];
       if (k) { e.preventDefault(); fling(k); }
-      else if (e.key === "z" || e.key === "Backspace") { e.preventDefault(); undo(); }
+      else if (e.key === "z" || e.key === "Backspace" || e.key === "ArrowDown") { e.preventDefault(); undo(); }
       else if (e.key === "f" || e.key === "Enter") { e.preventDefault(); favorite(); }
     });
     $("keep").addEventListener("click", () => fling("keep"));
