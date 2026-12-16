@@ -224,7 +224,8 @@
     // Pulled down, like the app: the last kitten slides in from the left and UNDO shows. With nothing to undo the
     // card only gives a little.
     let peek = null;
-    const pullOf = (dx, dy, w, h) => history.length && Math.abs(dx) < w * 0.25 ? Math.min(1, Math.max(0, dy / (h * 0.16))) : 0;
+    const downward = (dx, dy) => dy > 0 && Math.abs(dx) < dy * 0.5;
+    const pullOf = (dx, dy, w, h) => history.length && downward(dx, dy) && Math.abs(dx) < w * 0.25 ? Math.min(1, Math.max(0, dy / (h * 0.16))) : 0;
     const showPeek = (pull) => {
       if (pull > 0 && !peek) {
         const last = history[history.length - 1];
@@ -234,6 +235,7 @@
         peek.style.transition = "none";
         deck.appendChild(peek);
       }
+      if (peek && pull === 0) { dropPeek(true); return; }
       if (peek) {
         peek.style.transform = `translateX(${-125 + 80 * (1 - (1 - pull) * (1 - pull))}%) rotate(${-10 * (1 - pull)}deg)`;
         peek.querySelector(".st.undo").style.opacity = pull;
@@ -383,7 +385,7 @@
       else if (px < -w * 0.35 || (vx < -0.8 && dx < 0)) status = "bye";
       else if ((py < -h * 0.28 || vy < -0.8) && Math.abs(px) < w * 0.35) status = "later";
       // Pulled down far enough (or flicked down): the last kitten comes back; the pulled one sinks back into the deck.
-      if (!status && history.length && Math.abs(px) < w * 0.35 && (dy * 0.6 > h * 0.16 || (vy > 0.8 && dy > 30))) { undo(true); return; }
+      if (!status && history.length && downward(dx, dy) && Math.abs(px) < w * 0.35 && (dy * 0.6 > h * 0.16 || (vy > 0.8 && dy > 30))) { undo(true); return; }
       dropPeek(true);
       if (status) commit(status, dx, dy, vx, vy, d.grab); else springBack(d.el);
     };
@@ -399,7 +401,7 @@
     $("keep").addEventListener("click", () => fling("keep"));
     $("bye").addEventListener("click", () => fling("bye"));
     $("later").addEventListener("click", () => fling("later"));
-    undoBtn.addEventListener("click", undo);
+    undoBtn.addEventListener("click", () => undo());
     $("again").addEventListener("click", () => {
       cats = fresh();
       pos = 0; history.length = 0; counts.keep = counts.bye = counts.later = 0;
